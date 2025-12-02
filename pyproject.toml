@@ -1,7 +1,9 @@
 [project]
-name = "example"
+name = "advent-of-code-2025"
 version = "0.1.0"
-description = "Add your description here"
+description = "It's Christmas! And the Elves need me to finish decorating the North Pole by December 12th!"
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = []
+dependencies = [
+    "pytest>=8.4.2",
+]

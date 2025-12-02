@@ -6,3 +6,18 @@ How far can I get solving the puzzles this year?
 
 ##  Quickstart
 
+[Install uv](https://github.com/astral-sh/uv?tab=readme-ov-file#installation)
+```bash
+# On macOS and Linux.
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```bash
+uv run script/day1.py
+```
+
+##  Run Tests
+
+```bash
+uv run pytest
+```
