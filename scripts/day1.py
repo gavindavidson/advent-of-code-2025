@@ -1,5 +1,7 @@
 print("--- Day 1: Secret Entrance ---")
 
+import sys
+
 
 class EntranceDial:
     position: int
@@ -25,3 +27,13 @@ class EntranceDial:
 
         if self.position == 0:
             self.zero_points += 1
+
+
+dial = EntranceDial(50)
+
+with open(sys.argv[1]) as input_file:
+    for line in input_file.readlines():
+        dial.rotate(line)
+
+print(f"Dial final position: {dial.position}")
+print(f"Dial zero points: {dial.zero_points}")
