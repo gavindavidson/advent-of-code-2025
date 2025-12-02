@@ -5,5 +5,6 @@ description = "It's Christmas! And the Elves need me to finish decorating the No
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
+    "black>=25.11.0",
     "pytest>=8.4.2",
 ]
