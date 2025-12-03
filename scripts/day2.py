@@ -1,0 +1,63 @@
+print("--- Day 2: Gift Shop ---")
+
+import sys
+
+
+class InvalidIdIterator:
+    cursor: int
+
+    def __init__(self, start_value=0):
+        self.cursor = start_value
+
+    def __iter__(self):
+        return self
+
+    def cursor_front_half(self):
+        candidate_str = str(self.cursor)
+        half_length = int(len(candidate_str) / 2)
+        return candidate_str[:half_length]
+
+    def cursor_back_half(self):
+        candidate_str = str(self.cursor)
+        half_length = int(len(candidate_str) / 2)
+        return candidate_str[half_length:]
+
+    def cursor_is_invalid_id(self):
+        candidate_str = str(self.cursor)
+        return (
+            len(candidate_str) % 2 == 0
+            and self.cursor_front_half() == self.cursor_back_half()
+        )
+
+    def __next__(self):
+        while not self.cursor_is_invalid_id():
+            self.cursor += 1
+
+        next_value = self.cursor
+        self.cursor += 1
+        return next_value
+
+
+class ProductIdRange:
+    start: int
+    end: int
+
+    def __init__(self, range_string):
+        split = range_string.split("-")
+        self.start = int(split[0])
+        self.end = int(split[1])
+
+    def invalid_ids(self):
+        # Since the young Elf was just doing silly patterns, you can find the invalid IDs by
+        # looking for any ID which is made only of some sequence of digits repeated twice. So,
+        # 55 (5 twice), 6464 (64 twice), and 123123 (123 twice) would all be invalid IDs.
+
+        result = []
+
+        for invalid_id in iter(InvalidIdIterator(self.start)):
+            if invalid_id <= self.end:
+                result += [invalid_id]
+            else:
+                break
+
+        return result
