@@ -15,12 +15,12 @@ class InvalidIdIterator:
     def cursor_front_half(self):
         candidate_str = str(self.cursor)
         half_length = int(len(candidate_str) / 2)
-        return candidate_str[:half_length]
+        return int(candidate_str[:half_length])
 
     def cursor_back_half(self):
         candidate_str = str(self.cursor)
         half_length = int(len(candidate_str) / 2)
-        return candidate_str[half_length:]
+        return int(candidate_str[half_length:])
 
     def cursor_is_invalid_id(self):
         candidate_str = str(self.cursor)
@@ -30,12 +30,18 @@ class InvalidIdIterator:
         )
 
     def __next__(self):
-        while not self.cursor_is_invalid_id():
-            self.cursor += 1
+        candidate_int_from_front_half = lambda front_half: int(str(front_half) + str(front_half))
 
-        next_value = self.cursor
-        self.cursor += 1
-        return next_value
+        front_half = self.cursor_front_half()
+        candidate_int = candidate_int_from_front_half(front_half)
+        
+        while candidate_int < self.cursor:
+            front_half += 1
+            candidate_int = candidate_int_from_front_half(front_half)
+
+        self.cursor = candidate_int + 1
+        return candidate_int
+
 
 
 class ProductIdRange:
