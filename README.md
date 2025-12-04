@@ -14,6 +14,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ```bash
 uv run scripts/day1.py inputs/day1.txt
+uv run scripts/day2.py inputs/day2.txt
 ```
 
 ##  Run Tests
